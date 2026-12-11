@@ -830,3 +830,9 @@ topology & margins (≥145 mV worst-case), power budget (3.06 V worst case vs
   firmware, 12-line EXP loopback both ways, sidebands, WiFi. Open: bench and
   scope steps (dVdt, OVLO, bus timing), leakage, EEPROM. The DMM read ~10 %
   high on DC volts (not a card issue). Results in `docs/v2-bringup-log.md`.
+- 2026-12-11 · Bring-up, 5 cards · info · **BRING-UP** · V2A0001–V2A0005
+  all pass the station self-test (PASS 10, FAIL 0; chip rev v0.2, 8 MB /
+  2 MB). No assembly defect in 5 cards. See `docs/v2-bringup-log.md`.
+- 2026-12-11 · Bring-up · minor · **LED** · Green D3 too bright with
+  R3 = 100 Ω (owner). Next revision: R3 ≈ 220 Ω, confirmed first by a hand
+  swap on one card (`hardware/blocks/leds/LESSONS.md`).

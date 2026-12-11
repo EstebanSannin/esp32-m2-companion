@@ -57,3 +57,8 @@
   180, CPL +0. polarity_report now also asserts the emit arrow points away
   from the series resistor, and the checklist row asks for lens AND polarity.
   Still to confirm in JLC's final DFM on the physical part.
+
+- 2026-12-11 (v2.0 Rev A bring-up, 5 cards): with R3 = 100 Ω the green D3 is
+  far too bright to look at (owner). v1's 330 Ω was too dim, so the target
+  is in between: about 220 Ω (≈ 2–3 mA nominal). Hand-swap R3 on one card
+  to confirm before the next revision's BOM.

@@ -121,3 +121,31 @@ SUMMARY  PASS 10  FAIL 0  SKIP 1  CHECK 4 (all 4 confirmed by the operator)
 4. **Bus indicator without a 100 kΩ:** the DMM's own ~10 MΩ input works as the load on EXP_0.
    Bus off reads a few tens of mV (here 0.06 V on the DMM), bus on reads the 3.3 V pull-up.
    Any 10 kΩ–1 MΩ resistor also works (bus on = 2.2–3.3 V).
+
+## Cards V2A0001–V2A0003, V2A0005 — 2026-12-11 (test station)
+
+Tested with `tools/v2_station.py` (stage-1 automation, `v2/firmware/README.md` §0) on the dev
+carrier: JP1 = REG, JP2/JP3 = GND, JP4 and JP6 fitted, 6 J3 loopback jumpers. Each card went
+from blank flash to a full self-test in one command (44–47 s). The unpowered resistance checks
+(section 2) were not repeated on these four; the station's power-up and self-test cover shorts
+functionally.
+
+| Card | Chip | Flash / PSRAM | Self-test | LEDs (operator) |
+|---|---|---|---|---|
+| V2A0001 | ESP32-S3 QFN56 rev v0.2 | 8 MB / 2 MB | PASS 10, FAIL 0 | OK |
+| V2A0002 | ESP32-S3 QFN56 rev v0.2 | 8 MB / 2 MB | PASS 10, FAIL 0 | OK |
+| V2A0003 | ESP32-S3 QFN56 rev v0.2 | 8 MB / 2 MB | PASS 10, FAIL 0 | OK |
+| V2A0004 | ESP32-S3 QFN56 rev v0.2 | 8 MB / 2 MB | PASS 10, FAIL 0 (by hand, then station re-test) | OK |
+| V2A0005 | ESP32-S3 QFN56 rev v0.2 | 8 MB / 2 MB | PASS 10, FAIL 0 | OK |
+
+**5 / 5 cards pass, no assembly defect.** MACs are in the station's unit record, not here.
+
+Observations:
+- **Green D3 too bright** (owner: "kills my eyes"). R3 = 100 Ω was chosen because v1's 330 Ω
+  was visibly dim (`hardware/blocks/leds/leds.py`). Next revision: about 220 Ω. Try it by hand
+  on one card first (swap R3) before changing the BOM.
+- The side-view LEDs are hard to see from above with the card in the carrier: look at the
+  card's long edge on the EXP-header side, from a low angle.
+- `machine.bootloader()` from stock MicroPython leaves the card silent (CPU-only reset while
+  TinyUSB owns the USB PHY) until RESET. Reflashing a card that already runs MicroPython needs
+  BOOT+RESET; the station asks for it.
