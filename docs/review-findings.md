@@ -823,3 +823,10 @@ topology & margins (≥145 mV worst-case), power budget (3.06 V worst case vs
   plane pull-back at the V-cut, mask dams on U3-U6 kept). Serial field:
   solid block removed, `V2A0001` on `qrb` - slightly large, accepted
   (aesthetic; a 1.5 mm field next revision).
+- 2026-12-11 · Bring-up V2A0004 · info · **BRING-UP** · First v2.0 Rev A card
+  passes every check possible with a DMM and the dev carrier: unpowered
+  checks, first power from USB (rail ≈ 3.26 V), USB / chip rev v0.2 / 8 MB
+  flash / 2 MB PSRAM, MicroPython v1.29.0, bus hold-off by hardware and
+  firmware, 12-line EXP loopback both ways, sidebands, WiFi. Open: bench and
+  scope steps (dVdt, OVLO, bus timing), leakage, EEPROM. The DMM read ~10 %
+  high on DC volts (not a card issue). Results in `docs/v2-bringup-log.md`.

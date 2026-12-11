@@ -109,7 +109,7 @@ settle: the caps charge. Fingers: odd pins on the top side, even on the bottom.
 | # | Between | Expected | Pass | Covers |
 |---|---|---|---|---|
 | 2.1 | VCC finger (2, 4, 70, 72 or 74) ↔ GND finger (3) | ≈ 150 kΩ (OVLO divider R31 + R32 = 152.3 kΩ ‖ eFuse IN); pass **> 100 kΩ** | [ ] | S-v2-3 |
-| 2.2 | Card `+3V3` (J3 pin 2) ↔ GND (J3 pin 1) | **> 1 kΩ** after settling (no short); record | [ ] | — |
+| 2.2 | Card `+3V3` (J3 pin 2) ↔ GND (J3 pin 1) | **> 1 kΩ** after settling (no short); record. Use the 20k range or higher: on 2k the module's rail capacitance reads a few hundred Ω while charging | [ ] | — |
 | 2.3 | VCC finger ↔ J3 pin 2 | **> 1 kΩ** (eFuse off, not bypassed) | [ ] | S-v2-3 |
 | 2.4 | CONFIG_0 (21) ↔ GND; CONFIG_1 (69) ↔ GND | **< 1 Ω** (state 6) | [ ] | G10 |
 | 2.5 | CONFIG_2 (75) ↔ J3 pin 2; CONFIG_3 (1) ↔ J3 pin 2 | **1.00 MΩ ± 5 %** (R22 / R23) | [ ] | S-v2-1 |
