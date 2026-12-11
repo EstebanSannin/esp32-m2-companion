@@ -38,6 +38,32 @@ The script has the same table at its top. Sources: `hardware/design.py` `exp_map
 IO38 can no longer read EXP_OE (RC1 change). The firmware can only see the bus through a fixture:
 an EEPROM ACK at 0x50, or loopback jumpers on the dev carrier's J3.
 
+## 0. Test station (one command per card)
+
+[`tools/v2_station.py`](../../tools/v2_station.py) automates sections 5, 6 and 8.2 of the
+procedure on the Linux host the dev carrier is plugged into:
+- a blank card is read (chip, revision, PSRAM, flash, MAC), erased, flashed and tested;
+- a card already on the expected MicroPython is just re-tested;
+- about 25 s per re-test.
+
+Station setup:
+- Copy `tools/v2_station.py`, `boot.py`, `v2_selftest.py` and the MicroPython `.bin` into one
+  directory on the host. `esptool` and `mpremote` must be in a venv (`--venv` or `$M2_STATION_VENV`).
+- Dev carrier: JP1 = REG, JP2/JP3 = GND, JP4 fitted, JP5 open, JP6 fitted.
+- Fit the 6 J3 loopback jumpers **vertically** in the EXP column (`docs/bringup/step12_loopback_jumpers.png`).
+
+```sh
+python3 v2_station.py V2A0005            # serial printed on the card
+python3 v2_station.py V2A0004 --reflash  # force a reflash: press BOOT+RESET when asked
+```
+
+- **Output:** the unit record (`units.csv`, board serial ↔ MAC) and the full reports go to
+  `~/m2-companion-units/` on the station, outside the repo.
+- **Visual checks:** run from a terminal, the script asks the operator about the LEDs. Over a
+  non-interactive ssh they are recorded as unconfirmed.
+- **Don't use `machine.bootloader()` to reflash:** it does a CPU-only reset while TinyUSB still
+  owns the USB PHY, and the card goes silent until RESET. Use BOOT+RESET instead.
+
 ## 1. Flash MicroPython (once per card)
 
 Use the stock **ESP32_GENERIC_S3** build (Rev B was validated on v1.29.0). Use the default
